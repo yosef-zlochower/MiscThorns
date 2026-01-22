@@ -1,0 +1,19 @@
+# Schedule definitions for thorn AdjustGrid
+STORAGE: lr_radii lr_radiixyz
+
+SCHEDULE AdjustGrid_ParamCheck at PARAMCHECK
+{
+  LANGUAGE: C
+} "check active thorns compatability"
+
+SCHEDULE AdjustGrid_LoadParameters AT CCTK_POST_RECOVER_VARIABLES
+{
+  OPTIONS: GLOBAL
+  LANG: C
+} ""
+
+SCHEDULE AdjustGrid_ChangeReflevels AT CCTK_POST_RECOVER_VARIABLES AFTER AdjustGrid_LoadParameters
+{
+  OPTIONS: GLOBAL
+  LANG: C
+} "adjust num ref levels"

@@ -1,0 +1,12 @@
+Cactus Code Thorn AdjustGrid
+Thorn Author(s)     : Yosef Zlochower <yosef@astro.rit.edu>
+Thorn Maintainer(s) : Yosef Zlochower <yosef@astro.rit.edu>
+Licence      : GPLv2+
+--------------------------------------------------------------------------
+
+Purpose of the thorn:
+
+This thorn provides an aliased function to allow other thorns to
+change CarpetRegrid2 refinement options without having them inherit
+from CarpetRegrid2 directly.
+

@@ -1,0 +1,5 @@
+# Configuration definitions for thorn AdjustGrid
+
+REQUIRES Carpet
+
+REQUIRES THORNS: Carpet CarpetRegrid2

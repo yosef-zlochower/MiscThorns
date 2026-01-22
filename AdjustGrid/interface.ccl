@@ -1,0 +1,72 @@
+# Interface definition for thorn AdjustGrid
+
+IMPLEMENTS: AdjustGrid
+INHERITS: CarpetRegrid2
+
+CCTK_REAL lr_radii[10] TYPE=array DIM=1 SIZE=30 DISTRIB=constant
+{
+  lr_radius
+} "Radii of refined regions for each level"
+
+CCTK_REAL lr_radiixyz[10] TYPE=array DIM=1 SIZE=30 DISTRIB=constant
+{
+  lr_radius_x lr_radius_y lr_radius_z
+} "Radii of refined regions for each level"
+
+
+CCTK_INT FUNCTION AdjustGrid_AdjustCenter \
+    (CCTK_POINTER_TO_CONST IN cctkGH,\
+     CCTK_INT IN n,  \
+     CCTK_REAL IN x0, \
+     CCTK_REAL IN y0, \
+     CCTK_REAL IN z0)
+
+PROVIDES FUNCTION AdjustGrid_AdjustCenter \
+   WITH AG_AdjustGrid_AdjustCenter LANGUAGE C
+
+CCTK_INT FUNCTION AdjustGrid_AdjustRadius \
+    (CCTK_POINTER_TO_CONST IN cctkGH,\
+     CCTK_INT IN n,  \
+     CCTK_INT IN level,  \
+     CCTK_REAL IN radius)
+
+CCTK_INT FUNCTION AdjustGrid_AdjustRadius_X \
+    (CCTK_POINTER_TO_CONST IN cctkGH,\
+     CCTK_INT IN n,  \
+     CCTK_INT IN level,  \
+     CCTK_REAL IN radius)
+
+
+CCTK_INT FUNCTION AdjustGrid_AdjustRadius_Y \
+    (CCTK_POINTER_TO_CONST IN cctkGH,\
+     CCTK_INT IN n,  \
+     CCTK_INT IN level,  \
+     CCTK_REAL IN radius)
+
+
+CCTK_INT FUNCTION AdjustGrid_AdjustRadius_Z \
+    (CCTK_POINTER_TO_CONST IN cctkGH,\
+     CCTK_INT IN n,  \
+     CCTK_INT IN level,  \
+     CCTK_REAL IN radius)
+
+
+PROVIDES FUNCTION AdjustGrid_AdjustRadius \
+   WITH AG_AdjustGrid_AdjustRadius LANGUAGE C
+
+PROVIDES FUNCTION AdjustGrid_AdjustRadius_X \
+   WITH AG_AdjustGrid_AdjustRadius_X LANGUAGE C
+
+PROVIDES FUNCTION AdjustGrid_AdjustRadius_Y \
+   WITH AG_AdjustGrid_AdjustRadius_Y LANGUAGE C
+
+PROVIDES FUNCTION AdjustGrid_AdjustRadius_Z \
+   WITH AG_AdjustGrid_AdjustRadius_Z LANGUAGE C
+
+CCTK_INT FUNCTION AdjustGrid_AdjustNumRefLevels \
+    (CCTK_POINTER_TO_CONST IN cctkGH,\
+     CCTK_INT IN n,  \
+     CCTK_INT IN level)
+
+PROVIDES FUNCTION AdjustGrid_AdjustNumRefLevels \
+  WITH AG_AdjustGrid_AdjustNumRefLevels LANGUAGE C
